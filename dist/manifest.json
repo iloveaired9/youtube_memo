@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube 시청 메모",
+  "version": "1.0.0",
+  "description": "YouTube 비디오를 보면서 실시간으로 메모를 작성하고 관리합니다",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "YouTube 시청 메모"
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  }
+}

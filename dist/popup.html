@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube 시청 메모</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- 헤더 -->
+    <header class="header">
+      <h1>📝 시청 메모</h1>
+      <div class="video-info">
+        <span id="videoTitle" class="video-title">유튜브를 열어주세요</span>
+      </div>
+    </header>
+
+    <!-- 시간 표시 -->
+    <div class="timestamp">
+      <span id="currentTime">00:00</span>
+      <span id="videoDuration">/</span>
+    </div>
+
+    <!-- 메모 입력 -->
+    <div class="memo-input-section">
+      <textarea
+        id="memoInput"
+        class="memo-input"
+        placeholder="메모를 입력하세요... (Ctrl+Enter로 저장)"
+        rows="4"
+      ></textarea>
+      <button id="addMemoBtn" class="btn btn-primary">메모 추가</button>
+    </div>
+
+    <!-- 메모 목록 -->
+    <div class="memos-section">
+      <h3>📋 메모 목록</h3>
+      <div id="memosList" class="memos-list">
+        <p class="empty-state">저장된 메모가 없습니다</p>
+      </div>
+    </div>
+
+    <!-- 하단 액션 -->
+    <footer class="footer">
+      <button id="clearAllBtn" class="btn btn-danger">모든 메모 삭제</button>
+      <button id="exportBtn" class="btn btn-secondary">내보내기</button>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

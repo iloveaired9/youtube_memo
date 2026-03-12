@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube 시청 메모</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+
+<body>
+  <div class="container">
+    <!-- 탭 네비게이션 -->
+    <nav class="tabs">
+      <button id="tabCurrent" class="tab-btn active">🎬 현재 영상</button>
+      <button id="tabLibrary" class="tab-btn">📚 라이브러리</button>
+    </nav>
+
+    <!-- 현재 영상 뷰 -->
+    <main id="currentVideoView" class="view">
+      <header class="header">
+        <h1>📝 시청 메모</h1>
+        <div class="video-info">
+          <span id="videoTitle" class="video-title">유튜브를 열어주세요</span>
+          <button id="updateVideoBtn" class="btn-mini" title="정보 업데이트">🔄</button>
+        </div>
+
+      </header>
+
+      <!-- 폴더 선택 -->
+      <div class="folder-select-section">
+        <div class="folder-select-row">
+          <select id="folderSelect" class="folder-select">
+            <option value="">📁 폴더 선택 없음</option>
+          </select>
+          <button id="newFolderBtn" class="btn-icon" title="새 폴더 생성">➕</button>
+        </div>
+        <button id="registerVideoBtn" class="btn btn-secondary btn-register">📚 유튜브 등록</button>
+      </div>
+
+
+
+      <!-- 시간 표시 -->
+      <div class="timestamp">
+        <span id="currentTime">00:00</span>
+        <span id="videoDuration">/</span>
+      </div>
+
+      <!-- 메모 입력 -->
+      <div class="memo-input-section">
+        <textarea id="memoInput" class="memo-input" placeholder="메모를 입력하세요... (Ctrl+Enter로 저장)" rows="4"></textarea>
+        <button id="addMemoBtn" class="btn btn-primary">메모 추가</button>
+      </div>
+
+      <!-- 메모 목록 -->
+      <div class="memos-section">
+        <h3>📋 메모 목록</h3>
+        <div id="memosList" class="memos-list">
+          <p class="empty-state">저장된 메모가 없습니다</p>
+        </div>
+      </div>
+
+      <!-- 하단 액션 -->
+      <footer class="footer">
+        <button id="clearAllBtn" class="btn btn-danger">모든 메모 삭제</button>
+        <button id="exportBtn" class="btn btn-secondary">내보내기</button>
+      </footer>
+    </main>
+
+    <!-- 라이브러리 뷰 -->
+    <main id="libraryView" class="view" style="display: none;">
+      <header class="header">
+        <h1>📚 내 라이브러리</h1>
+        <div class="view-mode-toggles">
+          <button id="refreshLibraryBtn" class="view-mode-btn" title="정보 새로고침">🔄</button>
+          <button id="viewGridBtn" class="view-mode-btn active" title="그리드 보기">🖼️</button>
+          <button id="viewListBtn" class="view-mode-btn" title="리스트 보기">📜</button>
+        </div>
+
+      </header>
+
+
+      <div class="library-toolbar">
+        <div id="folderList" class="folder-chips">
+          <!-- 폴더 필터 칩들이 여기에 렌더링됨 -->
+        </div>
+      </div>
+
+      <div id="videoGrid" class="video-grid">
+        <!-- 저장된 영상 목록이 여기에 렌더링됨 -->
+        <p class="empty-state">저장된 영상이 없습니다</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- 메모 목록 모달 -->
+  <div id="memoModal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalVideoTitle">영상 제목</h2>
+        <button id="closeModalBtn" class="close-btn">&times;</button>
+      </div>
+      <div id="modalMemoList" class="modal-body">
+        <!-- 메모 목록이 여기에 렌더링됨 -->
+      </div>
+    </div>
+  </div>
+
+  <script src="sidepanel.js"></script>
+
+</body>
+
+</html>

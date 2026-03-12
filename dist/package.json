@@ -1,0 +1,18 @@
+{
+  "name": "youtube-memo",
+  "version": "1.0.0",
+  "description": "YouTube 비디오를 보면서 실시간으로 메모를 작성하고 관리합니다",
+  "main": "popup.js",
+  "scripts": {
+    "build": "echo 'Build complete'",
+    "dev": "echo 'Development mode'"
+  },
+  "keywords": [
+    "youtube",
+    "memo",
+    "note-taking",
+    "chrome-extension"
+  ],
+  "author": "",
+  "license": "MIT"
+}
